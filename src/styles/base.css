@@ -1,0 +1,49 @@
+:root {
+  --petal: #fbe4ea;
+  --blush: #f5c3d1;
+  --rose: #d9688a;
+  --berry: #7a2e4c;
+  --cream: #fff9f3;
+  --lavender: #d9cdee;
+  --script: 'Parisienne', cursive;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --hand: 'Caveat', cursive;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  color: var(--berry);
+  font: 500 1.15rem/1.55 var(--serif);
+  background-color: var(--petal);
+  background-image:
+    radial-gradient(60rem 40rem at 10% 12%, #fff6f2 0%, transparent 65%),
+    radial-gradient(50rem 40rem at 95% 45%, #eadff5aa 0%, transparent 65%),
+    radial-gradient(55rem 45rem at 0% 80%, #f8cfda 0%, transparent 65%);
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre-wrap; }
+
+/* scalloped lace edge with eyelets */
+.lace {
+  height: 26px;
+  background:
+    radial-gradient(circle at 50% 9px, var(--petal) 0 3px, transparent 3.500px) 0 0 / 28px 26px repeat-x,
+    radial-gradient(circle at 50% 8px, var(--cream) 0 17px, transparent 17.500px) 0 0 / 28px 26px repeat-x;
+}
+.lace--bottom { transform: scaleY(-1); }
+
+.hero { position: relative; text-align: center; padding: clamp(3rem, 11vh, 7rem) 1.500rem 0; }
+.hero h1 {
+  font: 400 clamp(2.8rem, 9vw, 5.5rem)/1.2 var(--script);
+  max-width: 14ch; margin: 0 auto; text-wrap: balance;
+}
+.hero__since { font-style: normal; margin-top: .5rem; }
+.hero__intro { max-width: 30ch; margin: 1rem auto 0; font-size: 1.3rem; text-wrap: balance; }
+.hero__bow { display: block; width: 110px; margin: 2rem auto -34px; position: relative; z-index: 2; }
+.hero__spark { position: absolute; color: #fff; width: 22px; animation: twinkle 4s ease-in-out infinite; }
+.hero__spark--a { left: 14%; top: 18%; }
+.hero__spark--b { right: 16%; top: 38%; width: 32px; animation-delay: -2s; }
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+main { display: block; overflow-x: clip; }

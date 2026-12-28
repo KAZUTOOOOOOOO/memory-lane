@@ -1,0 +1,59 @@
+.ending { position: relative; text-align: center; padding: 3.500rem 1rem 9rem; }
+.ending > p {
+  position: relative; display: inline-block; max-width: 30ch; padding: .6rem 1.400rem; border-radius: 40px;
+  background: var(--cream); font-size: 1.35rem; text-wrap: balance;
+}
+.chest { position: relative; display: block; margin: 9.500rem auto 0; width: min(300px, 82vw); background: none; border: 0; }
+.chest span { display: block; }
+.chest__glow {
+  position: absolute; inset: -40% -30% -10%; pointer-events: none;
+  background: radial-gradient(closest-side, #fff 0%, #ffc3d6aa 45%, transparent 100%);
+  animation: glow 3.200s ease-in-out infinite;
+}
+@keyframes glow { 50% { opacity: .5; transform: scale(.92); } }
+.chest__box { position: relative; height: 200px; }
+.chest__lid {
+  position: absolute; left: -3%; right: -3%; top: 12px; height: 82px; z-index: 3;
+  border-radius: 90px 90px 8px 8px / 60px 60px 8px 8px;
+  background: linear-gradient(#f9b9cb, #e47f9f);
+  border-bottom: 9px solid #c9a5d6;
+  box-shadow: inset 0 6px 14px #fff8;
+  transition: transform 1s cubic-bezier(.4, 0, .2, 1.300);
+}
+.chest__base {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 108px; z-index: 2;
+  border-radius: 8px 8px 24px 24px;
+  background: linear-gradient(#ed93af, #d9688a);
+  box-shadow: 0 18px 30px -10px #7a2e4c88, inset 0 -8px 16px #7a2e4c33;
+}
+.chest__base::before { content: ''; position: absolute; inset: 10px; border: 2px dashed #fff8; border-radius: 4px 4px 16px 16px; }
+.chest__ribbon { position: absolute; top: 0; bottom: 0; left: 50%; width: 38px; margin-left: -19px; background: linear-gradient(90deg, #f7dfe6, #fff9f3, #efd5e3); }
+.chest__bow { position: absolute; width: 130px; left: 50%; margin-left: -65px; top: -58px; }
+.chest__lock {
+  position: absolute; top: 8px; left: 50%; width: 46px; height: 46px; margin-left: -23px; padding: 11px;
+  border-radius: 50%; background: var(--cream); color: var(--rose); box-shadow: 0 3px 8px #7a2e4c55;
+}
+.chest__inside {
+  position: absolute; left: 4%; right: 4%; bottom: 100px; height: 20px; z-index: 1;
+  background: #7a2e4c; border-radius: 8px 8px 0 0; opacity: 0; transition: opacity .2s .15s;
+}
+.chest__envelope {
+  position: absolute; left: 50%; bottom: -30px; width: 120px; height: 76px; margin-left: -60px; padding: 24px 46px;
+  background: var(--cream); color: var(--rose); border-radius: 4px; box-shadow: 0 0 24px #fff;
+  transition: transform .9s .45s ease;
+}
+.is-open .chest__lid { transform: translate(-18px, -92px) rotate(-11deg); }
+.is-open .chest__hint { visibility: hidden; }
+.is-open .chest__inside { opacity: 1; }
+.is-open .chest__envelope { transform: translateY(-48px) rotate(-4deg); }
+.chest__burst svg { position: absolute; left: 50%; top: 80px; width: 22px; z-index: 4; color: var(--rose); opacity: 0; pointer-events: none; }
+.is-open .chest__burst svg { animation: burst 1.200s calc(.25s + var(--i) * .05s) ease-out forwards; }
+@keyframes burst {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(.3); }
+  100% { opacity: 0; transform: translate(calc((var(--i) - 4) * 34px - 50%), calc(-130px - (4 - var(--i)) * (var(--i) - 4) * -5px)) scale(1.200); }
+}
+.chest__spark { position: absolute; color: #fff; width: 24px; z-index: 4; animation: twinkle 3s ease-in-out infinite; }
+.chest__spark--a { left: -8%; top: 10%; }
+.chest__spark--b { right: -6%; top: -4%; width: 34px; animation-delay: -1s; }
+.chest__spark--c { right: 2%; top: 58%; width: 16px; animation-delay: -2s; }
+.chest__hint { margin-top: 1.200rem; font: 500 1.6rem var(--hand); }
